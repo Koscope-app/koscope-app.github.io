@@ -1,0 +1,15 @@
+KoScope - site de apresentação
+
+Para publicar no GitHub Pages (koscope-app.github.io):
+1. Copia todo o conteúdo desta pasta para a raiz do repositório koscope-app.github.io.
+   O ficheiro .nojekyll tem de ir também.
+2. Faz commit e push. O site fica em https://koscope-app.github.io
+
+Conteúdo:
+- index.html       página única, em português, com botão EN para inglês
+- img/ecras/       capturas reais da app (biblioteca de exemplo), com as capas desfocadas
+- img/capa-exemplo.webp   capa desfocada usada no cartão "Livros portugueses"
+- fonts/           Libre Bodoni e DM Sans (licença SIL OFL, incluída)
+
+As cores seguem o tema azul da app: fundo #0D0E12, cartões #171922 e destaque #7FA0B8.
+As ilustrações que aparecem dentro das capturas são da Storyset, com crédito no rodapé.
