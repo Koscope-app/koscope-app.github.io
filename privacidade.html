@@ -8,35 +8,36 @@
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 
-<meta name="theme-color" content="#0D0E12">
+<meta name="theme-color" content="#F4EEE2">
 <style>
+@font-face{font-family:"Libre Bodoni";font-weight:400;font-display:swap;src:url(fonts/libre-bodoni-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Libre Bodoni";font-weight:600;font-display:swap;src:url(fonts/libre-bodoni-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"DM Sans";font-weight:400;font-display:swap;src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"DM Sans";font-weight:700;font-display:swap;src:url(fonts/dm-sans-latin-700-normal.woff2) format("woff2")}
-:root{--bg:#0D0E12;--surface:#171922;--border:#303647;--text:#F7F1E7;--text2:#C7B9A4;--muted:#8E8578;--accent:#7FA0B8}
+:root{--bg:#F4EEE2;--surface:transparent;--border:#1F1B16;--text:#1F1B16;--text2:#3F372D;--muted:#6B5E4C;--accent:#22324A}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 "DM Sans",system-ui,sans-serif}
-a{color:var(--accent)}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:#8A5F12}
 header{border-bottom:1px solid var(--border)}
 .wrap{max-width:760px;margin:0 auto;padding:0 24px}
-header .wrap{display:flex;align-items:center;gap:20px;height:64px}
+header .wrap{display:flex;align-items:center;gap:20px;height:72px}
 .brand{font:600 22px "Libre Bodoni",Georgia,serif;text-decoration:none;color:var(--text)}
-.brand b{color:var(--accent);font-weight:600}
+.brand b{color:inherit;font-weight:600}
 header nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
 main{padding:56px 0 80px}
-h1{font:600 clamp(34px,5vw,48px)/1.1 "Libre Bodoni",Georgia,serif;margin:0 0 8px}
-h2{font:600 24px/1.2 "Libre Bodoni",Georgia,serif;margin:40px 0 10px}
+h1{font:400 clamp(34px,5vw,52px)/1.1 "Libre Bodoni",Georgia,serif;margin:0 0 8px}
+h2{font:400 26px/1.2 "Libre Bodoni",Georgia,serif;margin:40px 0 10px}
 .date{color:var(--muted);margin:0 0 28px}
 p,li{color:var(--text2)}
 ul{padding-left:22px}
-.box{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:18px 22px;margin:24px 0}
-.box p{margin:0;color:var(--text)}
+.box{margin:24px 0 8px;padding:0}
+.box p{margin:0;color:var(--text);font:21px/1.5 "Libre Bodoni",Georgia,serif}
 .en{margin-top:72px;padding-top:40px;border-top:1px solid var(--border)}
 footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a class="brand" href="./" style="display:inline-flex;align-items:center;gap:8px"><img src="img/icone.svg" alt="" width="26" height="26" style="border-radius:7px">Ko<b>Scope</b></a><nav><a href="termos.html">Termos</a><a href="privacidade.html">Privacidade</a><a href="#english">English</a></nav></div></header>
+<header><div class="wrap"><a class="brand" href="./" style="display:inline-flex;align-items:center;gap:8px"><img src="img/icone.svg" alt="" width="30" height="30" style="border-radius:7px"><span>KoScope</span></a><nav><a href="termos.html">Termos</a><a href="privacidade.html">Privacidade</a><a href="#english">English</a></nav></div></header>
 <main><div class="wrap">
 <h1>Política de privacidade</h1>
 <p class="date">Em vigor desde 2 de janeiro de 2027</p>

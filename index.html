@@ -3,727 +3,145 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KoScope — a tua biblioteca e as tuas leituras do KOReader</title>
-<meta name="claude:search" content="Página de apresentação da app Android KoScope, em português com opção de inglês. Mostra ecrãs animados da app (Resumo, Biblioteca, Ficha do livro, Estatísticas, Conquistas, Partilhar e Retrospetiva) com livros de exemplo, o foco nas edições portuguesas, as funcionalidades, a privacidade e a instalação. Site de produto em tons escuros com dourado, estilo landing page.">
-<meta name="description" content="KoScope é uma app Android que junta a tua biblioteca e as estatísticas do KOReader. Pensada para edições portuguesas: capas, sinopses, géneros, gráficos e cartões para partilhar.">
-<meta property="og:title" content="KoScope">
-<meta property="og:description" content="A tua biblioteca e as tuas leituras do KOReader, num só sítio. Pensada para edições portuguesas.">
-<meta property="og:url" content="https://koscope-app.github.io">
-<meta name="theme-color" content="#0D0E12">
+<title>KoScope — a tua biblioteca, vista de perto</title>
+<meta name="description" content="KoScope: app Android que junta os teus livros e as estatísticas do KOReader, feita para edições portuguesas.">
+<link rel="icon" type="image/svg+xml" href="img/icone.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="theme-color" content="#F4EEE2">
 <style>
-@font-face{font-family:"Libre Bodoni";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/libre-bodoni-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"Libre Bodoni";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/libre-bodoni-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Bodoni";font-weight:400;font-display:swap;src:url(fonts/libre-bodoni-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Libre Bodoni";font-weight:600;font-display:swap;src:url(fonts/libre-bodoni-latin-600-normal.woff2) format("woff2")}
 @font-face{font-family:"Libre Bodoni";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/libre-bodoni-latin-400-italic.woff2) format("woff2")}
-@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"DM Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/dm-sans-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"DM Sans";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/dm-sans-latin-700-normal.woff2) format("woff2")}
-/* Cores e letras da app (tema escuro por defeito, app_theme.dart) */
-:root{
-  --bg:#0D0E12; --surface:#171922; --elev:#202432; --border:#303647;
-  --text:#F7F1E7; --text2:#C7B9A4; --muted:#8E8578;
-  --accent:#7FA0B8; --accent2:#5EA5D9; --accent-soft:#4E7391; --glow:rgba(94,165,217,.34);
-  --blue:#64C7FF; --purple:#C18DFF; --green:#68E0A1; --coral:#FF8A5B; --teal:#27D7C6;
-  --paper:#F9F6F1; --paper2:#F0EDE6; --ink:#1A1612; --ink2:#6B6358;
-  --serif:"Libre Bodoni",Georgia,"Times New Roman",serif;
-  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
+@font-face{font-family:"DM Sans";font-weight:400;font-display:swap;src:url(fonts/dm-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"DM Sans";font-weight:600;font-display:swap;src:url(fonts/dm-sans-latin-600-normal.woff2) format("woff2")}
+:root{--paper:#F4EEE2;--ink:#1F1B16;--ink2:#3F372D;--muted:#6B5E4C;--rule:#D8CDB8;--gold:#8A5F12;--navy:#22324A}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit}
-.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.08;letter-spacing:-.01em}
-.eyebrow{font-family:var(--serif);font-size:17px;color:var(--accent);margin-bottom:12px}
-section{padding:110px 0;position:relative}
-section h2{font-size:clamp(34px,4.6vw,56px);max-width:18ch;margin-bottom:18px}
-.lead{color:var(--text2);max-width:58ch;font-size:18.5px}
-
-/* reveal */
-.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
-.js .reveal.in{opacity:1;transform:none}
-.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}
-
-/* nav */
-nav{position:sticky;top:0;z-index:20;background:rgba(13,14,18,.78);backdrop-filter:blur(12px);border-bottom:1px solid rgba(48,54,71,.6)}
-nav .wrap{display:flex;align-items:center;gap:26px;height:66px}
-.brand{font-family:var(--serif);font-size:24px;font-weight:600;text-decoration:none;display:flex;align-items:center;gap:10px}
-.brand b{color:var(--accent);font-weight:600}
-.mark{width:30px;height:30px}
-nav ul{display:flex;gap:22px;list-style:none;margin-left:auto}
-nav ul a{text-decoration:none;color:var(--text2);font-size:15px}
-nav ul a:hover{color:var(--text)}
-.lang{background:none;border:1px solid var(--border);color:var(--muted);border-radius:99px;padding:4px 10px;font:600 12px var(--sans);cursor:pointer;opacity:.8}
-.lang:hover{color:var(--text);opacity:1}
-.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;border-radius:99px;padding:14px 26px;font-size:16px;transition:transform .2s,box-shadow .2s,background .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn-accent{background:var(--accent);color:#1A1612;box-shadow:0 10px 30px -10px var(--glow)}
-.btn-accent:hover{box-shadow:0 16px 40px -10px var(--glow)}
-.btn-ghost{border:1px solid var(--border);color:var(--text)}
-.soon{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:6px 12px 6px 10px;border:1px dashed var(--border);border-radius:999px;font-size:13px;color:var(--text2)}
-.soon svg{color:var(--accent)}
-.soon b{color:var(--text);font-weight:600}
-.btn-ghost:hover{border-color:var(--text2)}
-.btn-sm{padding:9px 18px;font-size:14px}
-
-/* hero */
-.hero{padding:70px 0 90px;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
-.hero h1{font-size:clamp(46px,6.6vw,86px);margin-bottom:24px}
-.hero h1 em{font-style:italic;font-weight:400;color:var(--accent)}
-.hero .lead{font-size:20px;margin-bottom:22px}
-.pt-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(94,165,217,.1);border:1px solid rgba(94,165,217,.35);color:var(--text);border-radius:99px;padding:8px 16px 8px 10px;font-size:14.5px;margin-bottom:30px}
-.pt-badge i{display:inline-block;width:22px;height:15px;border-radius:3px;background:linear-gradient(90deg,#046a38 0 40%,#da291c 40% 100%);position:relative}
-.pt-badge i:after{content:"";position:absolute;left:28%;top:50%;width:7px;height:7px;border-radius:50%;background:#ffe000;transform:translate(-50%,-50%)}
-.cta{display:flex;gap:14px;flex-wrap:wrap}
-.note{margin-top:18px;font-size:14px;color:var(--muted)}
-.blob{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;opacity:.55}
-.blob.a{width:520px;height:520px;background:rgba(94,165,217,.28);right:-120px;top:-60px;animation:drift 14s ease-in-out infinite alternate}
-.blob.b{width:420px;height:420px;background:rgba(193,141,255,.22);right:220px;top:300px;animation:drift 18s ease-in-out infinite alternate-reverse}
-.blob.c{width:360px;height:360px;background:rgba(100,199,255,.16);left:-140px;top:420px;animation:drift 16s ease-in-out infinite alternate}
-@keyframes drift{to{transform:translate(40px,-30px) scale(1.08)}}
-.stage{position:relative;display:flex;flex-direction:column;align-items:center}
-.stage .phone{animation:float 6s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotate(1.5deg)}50%{transform:translateY(-14px) rotate(-.5deg)}}
-.chip{position:absolute;z-index:3;background:var(--elev);border:1px solid var(--border);border-radius:14px;padding:9px 14px;font-size:13px;box-shadow:0 18px 40px rgba(0,0,0,.45);white-space:nowrap;animation:bob 5s ease-in-out infinite}
-.chip b{color:var(--accent);font-weight:700}
-.chip.c1{left:-16%;top:12%}
-.chip.c2{right:-8%;top:40%;animation-delay:-1.6s}
-.chip.c3{left:2%;bottom:20%;animation-delay:-3.2s}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
-.dots{display:flex;gap:8px;margin-top:26px;flex-wrap:wrap;justify-content:center}
-.dots button{background:var(--surface);border:1px solid var(--border);color:var(--text2);font:600 12.5px var(--sans);border-radius:99px;padding:6px 13px;cursor:pointer;transition:all .25s}
-.dots button.on{background:var(--accent);color:#1A1612;border-color:var(--accent)}
-
-/* phone + app screens */
-.phone{width:290px;aspect-ratio:9/20.4;background:#0B0C10;border-radius:42px;background:var(--bg);border:8px solid #22252e;box-shadow:0 50px 90px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.06),inset 0 0 0 1px rgba(255,255,255,.03);position:relative;overflow:hidden;flex:0 0 auto}
-.phone:before{content:"";position:absolute;z-index:9;top:6px;left:50%;width:12px;height:12px;border-radius:50%;background:#05060a;transform:translateX(-50%)}
-.scr{position:absolute;inset:13px 0 0 0;overflow:hidden;background:var(--bg);transition:opacity .7s ease,transform .7s ease}
-.scr img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
-.live img{animation:settle 1.2s cubic-bezier(.2,.7,.2,1) both}
-@keyframes settle{from{transform:scale(1.04);filter:saturate(.7)}to{transform:none;filter:none}}
-.stack .scr{opacity:0;transform:scale(.97)}
-.stack .scr.on{opacity:1;transform:none}
-.st{position:absolute;top:8px;left:22px;right:22px;display:flex;justify-content:space-between;font:600 10px var(--sans);color:var(--text2)}
-.top{display:flex;align-items:center;justify-content:space-between}
-.top h4{font:600 27px/1 var(--serif)}
-.ava{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F7F1E7,#C7B9A4);border:2px solid var(--accent);display:grid;place-items:center;color:#1A1612;font:600 13px var(--serif)}
-.hc{position:relative;background:linear-gradient(150deg,#262b3b,#191c26 70%);border:1px solid var(--border);border-radius:18px;padding:11px 12px;min-height:118px;overflow:hidden;flex:0 0 auto}
-.hc img{position:absolute;right:-6px;bottom:-6px;width:58%;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
-.hc .ey{font:400 14px var(--serif);color:var(--accent)}
-.hc .big{font:600 34px/1 var(--serif);margin:4px 0 2px}
-.hc .lbl{color:var(--text2);font-size:12px;max-width:48%}
-.hc .sub{color:var(--blue);font-size:9.5px;margin-top:3px}
-.trio{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:8px 4px;text-align:center}
-.trio div+div{border-left:1px solid var(--border)}
-.trio b{display:block;font:600 16px var(--serif)}
-.trio span{color:var(--muted);font-size:9px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:10px 11px}
-.card h5{font:400 13.5px var(--serif);color:var(--accent);margin-bottom:5px;display:flex;justify-content:space-between;align-items:center}
-.card h5 small{font:600 9px var(--sans);color:var(--muted)}
-.bar{height:5px;border-radius:9px;background:var(--elev);overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--accent-soft),var(--accent));transition:width 1.6s cubic-bezier(.2,.7,.2,1) .3s}
-.week{display:flex;justify-content:space-between;margin-top:7px}
-.week span{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--muted);font-size:8.5px}
-.week span:before{content:"";width:15px;height:15px;border-radius:50%;border:1.5px solid var(--border);transition:background .4s,border-color .4s}
-.live .week span.f:before{background:var(--accent);border-color:var(--accent)}
-.week span:nth-child(1):before{transition-delay:.3s}.week span:nth-child(2):before{transition-delay:.45s}.week span:nth-child(3):before{transition-delay:.6s}.week span:nth-child(4):before{transition-delay:.75s}.week span:nth-child(5):before{transition-delay:.9s}
-.nowr{display:flex;gap:9px;align-items:center}
-.nav5{position:absolute;left:0;right:0;bottom:0;height:52px;background:rgba(23,25,34,.96);border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;text-align:center;font-size:8.5px;color:var(--muted)}
-.nav5 svg{display:block;margin:0 auto 2px;width:17px;height:17px}
-.nav5 .a{color:var(--accent)}
-
-/* covers (capas genéricas, desenhadas para o site) */
-.cv{position:relative;aspect-ratio:2/3;border-radius:5px;overflow:hidden;padding:7% 8%;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 6px 14px rgba(0,0,0,.4),inset 3px 0 0 rgba(0,0,0,.18);color:#fff}
-.cv b{font:600 1em/1.05 var(--serif)}
-.cv span{font-size:.62em;opacity:.85;letter-spacing:.04em;text-transform:uppercase}
-.cv:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.18),transparent 40%)}
-.k1{background:linear-gradient(165deg,#2f4d6b,#0f1b2b);} .k1:before{content:"";position:absolute;width:70%;height:40%;left:15%;top:38%;border-radius:50%;border:2px solid rgba(255,255,255,.35)}
-.k2{background:linear-gradient(165deg,#b8402c,#4a1410)} .k2:before{content:"";position:absolute;right:-20%;bottom:-10%;width:80%;height:55%;background:repeating-linear-gradient(45deg,rgba(0,0,0,.25) 0 4px,transparent 4px 9px)}
-.k3{background:linear-gradient(165deg,#e9c46a,#a05a2c);color:#2a1a0c} .k3:before{content:"✦";position:absolute;right:12%;top:38%;font-size:2.4em;opacity:.55}
-.k4{background:linear-gradient(165deg,#3d3d48,#101014)} .k4:before{content:"";position:absolute;left:30%;top:36%;width:40%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#7FA0B8 0 18%,transparent 19%),radial-gradient(circle,transparent 50%,rgba(94,165,217,.5) 51% 55%,transparent 56%)}
-.k5{background:linear-gradient(165deg,#3a6ea5,#13284a)} .k5:before{content:"";position:absolute;left:0;right:0;top:55%;height:18%;background:rgba(255,255,255,.18)}
-.k6{background:linear-gradient(165deg,#f3e9d8,#d6c4a6);color:#3a2c1c} .k6:before{content:"";position:absolute;left:18%;top:40%;width:64%;height:22%;border-top:1.5px solid #3a2c1c;border-bottom:1.5px solid #3a2c1c;opacity:.5}
-.k7{background:linear-gradient(165deg,#6a2c70,#2b0f30)} .k7:before{content:"";position:absolute;inset:30% 20% 22%;border-radius:50% 50% 8px 8px;background:rgba(255,255,255,.12)}
-.k8{background:linear-gradient(165deg,#5b6b4a,#1f2618)} .k8:before{content:"";position:absolute;left:20%;right:20%;top:34%;height:36%;background:linear-gradient(transparent 46%,rgba(255,255,255,.4) 47% 53%,transparent 54%),linear-gradient(90deg,transparent 46%,rgba(255,255,255,.4) 47% 53%,transparent 54%)}
-.k9{background:linear-gradient(165deg,#c96f4a,#5e2a1b)} .k9:before{content:"";position:absolute;left:12%;bottom:12%;width:76%;height:30%;background:radial-gradient(ellipse at bottom,rgba(255,220,180,.4),transparent 70%)}
-
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.grid3 .cv{font-size:10px}
-.badge{position:absolute;left:5px;bottom:5px;z-index:2;background:rgba(104,224,161,.9);color:#0d2a1a;font:700 7px var(--sans);padding:2px 5px;border-radius:4px}
-.chips{display:flex;gap:5px;flex-wrap:wrap}
-.chips span{background:var(--elev);border:1px solid var(--border);border-radius:99px;padding:2px 8px;font-size:9.5px;color:var(--text2)}
-.chips span.g{background:rgba(100,199,255,.14);border-color:rgba(100,199,255,.4);color:var(--blue)}
-.stars{color:var(--accent);letter-spacing:2px;font-size:13px}
-.stars em{color:var(--border);font-style:normal}
-
-/* radar */
-.radar{width:100%;display:block}
-.radar .poly{transform-origin:100px 92px;transform:scale(0);transition:transform 1.4s cubic-bezier(.2,.8,.2,1.1) .25s}
-.live .radar .poly{transform:scale(1)}
-.radar text{font:500 7.5px var(--sans);fill:var(--muted)}
-
-/* calendar */
-.cal{display:grid;grid-template-columns:repeat(18,1fr);gap:2px;margin-top:5px}
-.cal i{aspect-ratio:1;border-radius:2px;background:var(--bg);border:1px solid var(--border);transition:background .35s}
-.live .cal i.l1{background:rgba(94,165,217,.3);border-color:transparent}
-.live .cal i.l2{background:rgba(94,165,217,.55);border-color:transparent}
-.live .cal i.l3{background:rgba(94,165,217,.8);border-color:transparent}
-.live .cal i.l4{background:var(--accent);border-color:transparent}
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
-.tiles div{background:var(--surface);border:1px solid var(--border);border-radius:11px;padding:7px}
-.tiles small{display:block;font:400 9px var(--serif);color:var(--accent)}
-.tiles b{display:block;font:600 14px var(--serif);margin:3px 0 1px}
-.tiles span{font-size:7.5px;color:var(--muted)}
-
-/* conquistas */
-.tier{display:inline-block;border:1.5px solid #6FB6EA;color:#6FB6EA;border-radius:99px;padding:2px 10px;font:600 11px var(--sans);background:rgba(111,182,234,.1)}
-.seals{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
-.seal{background:var(--surface);border:1px dashed rgba(39,215,198,.5);border-radius:10px;padding:8px 5px;text-align:center;font-size:8px;color:var(--text2);position:relative}
-.seal svg{width:24px;height:24px;margin:0 auto 4px;display:block}
-.seal .bar{height:3px;margin-top:5px}
-.seal .bar i{background:var(--teal)}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
-.seg span{text-align:center;padding:6px;border-radius:10px;border:1px solid var(--border);font-size:10px;color:var(--text2)}
-.seg span.on{border-color:var(--purple);background:rgba(193,141,255,.15);color:var(--text)}
-
-/* partilhar */
-.sel{display:flex;justify-content:space-between;align-items:center;color:var(--text2);font:400 13px var(--serif)}
-.sel b{color:var(--accent);font-weight:400}
-.sharecard{flex:1;border-radius:16px;background:linear-gradient(160deg,#F9F6F1,#efe6d6);color:#1A1612;padding:14px 12px;display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden;min-height:0}
-.sharecard:before{content:"";position:absolute;inset:-30% -30% auto auto;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(94,165,217,.35),transparent 70%)}
-.sharecard small{font-size:7.5px;letter-spacing:.2em;color:#6B6358;text-transform:uppercase}
-.sharecard h6{font:600 22px var(--serif);margin:2px 0}
-.sharecard .n{font:600 46px/1 var(--serif);margin-top:6px}
-.fan{display:flex;justify-content:center;margin:12px 0 10px;height:68px}
-.fan .cv{width:44px;font-size:6.5px;margin:0 -6px;transform-origin:bottom center}
-.live .fan .cv:nth-child(1){animation:fanL .9s .2s both}.live .fan .cv:nth-child(2){animation:fanM .9s .3s both}.live .fan .cv:nth-child(3){animation:fanM2 .9s .4s both}.live .fan .cv:nth-child(4){animation:fanR .9s .5s both}
-@keyframes fanL{from{transform:translateY(20px);opacity:0}to{transform:rotate(-12deg)}}
-@keyframes fanM{from{transform:translateY(20px);opacity:0}to{transform:rotate(-4deg) translateY(-4px)}}
-@keyframes fanM2{from{transform:translateY(20px);opacity:0}to{transform:rotate(4deg) translateY(-4px)}}
-@keyframes fanR{from{transform:translateY(20px);opacity:0}to{transform:rotate(12deg)}}
-.srow{display:flex;gap:14px;justify-content:center;font-size:8.5px;color:#6B6358;margin-top:auto}
-.srow b{display:block;font:600 13px var(--serif);color:#1A1612}
-
-/* retrospetiva */
-.retro{background:radial-gradient(circle at 50% 35%,#1d3b52,#0d1520 70%)}
-.globe{width:196px;height:196px;margin:8px auto 0;background:url(img/globo.webp) 0 0/2156px 862px no-repeat;border-radius:50%;filter:drop-shadow(0 16px 30px rgba(0,0,0,.55))}
-.retro .t{font:400 13px var(--serif);color:var(--accent);text-align:center}
-.retro h6{font:600 24px/1.1 var(--serif);text-align:center}
-.flags{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
-.flags span{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:99px;padding:2px 8px;font-size:9px}
-
-/* tour */
-.tour-wrap{position:relative;margin-top:44px}
-.tour{display:flex;gap:34px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 24px 30px;margin:0 -24px;scrollbar-width:none}
-.tour::-webkit-scrollbar{display:none}
-.tour figure{flex:0 0 auto;scroll-snap-align:center;transition:transform .4s}
-.tour figure:hover{transform:translateY(-8px)}
-.tour .phone{zoom:.86}
-.tour figcaption{margin-top:18px;max-width:250px}
-.tour figcaption b{display:block;font:600 21px var(--serif)}
-.tour figcaption span{color:var(--text2);font-size:14.5px}
-.arrows{display:flex;gap:10px;margin-top:6px}
-.arrows button{width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:18px;cursor:pointer;transition:background .2s}
-.arrows button:hover{background:var(--elev)}
-.small-note{color:var(--muted);font-size:13px;margin-top:10px}
-
-/* PT section */
-.pt{background:var(--paper);color:var(--ink)}
-.pt .eyebrow{color:#4E7391}
-.pt .lead{color:var(--ink2)}
-.pt .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
-.pts{list-style:none;display:grid;gap:13px;margin-top:28px}
-.pts li{display:flex;gap:14px;align-items:flex-start;font-size:17px}
-.pts li:before{content:"";flex:0 0 22px;height:22px;border-radius:50%;background:#1A1612 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F1B24F' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat;margin-top:3px}
-.others{margin-top:28px;padding:18px 20px;border-radius:16px;background:var(--paper2);color:var(--ink2);font-size:15.5px;border:1px solid #E2DAD0}
-.others b{color:var(--ink)}
-.lookup{background:#fff;border:1px solid #E2DAD0;border-radius:24px;padding:22px;box-shadow:0 40px 80px -30px rgba(26,22,18,.35)}
-.lookup .bk{display:flex;gap:16px;align-items:center;padding-bottom:16px;border-bottom:1px solid #E2DAD0}
-.lookup .bk .cvimg{width:70px;height:105px;border-radius:6px;object-fit:cover;flex:0 0 auto;box-shadow:0 6px 14px rgba(0,0,0,.25)}
-.lookup .bk h4{font:600 21px var(--serif)}
-.lookup .bk p{color:var(--ink2);font-size:14px}
-.lookup .isbn{display:inline-block;margin-top:6px;font:700 11px var(--sans);color:#4E7391;background:rgba(94,165,217,.15);border-radius:6px;padding:2px 7px}
-.steps-l{list-style:none;margin-top:14px;display:grid;gap:10px}
-.steps-l li{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:center;font-size:14.5px;opacity:.25;transition:opacity .5s}
-.steps-l li i{width:26px;height:26px;border-radius:50%;border:2px solid #E2DAD0;display:grid;place-items:center;font-style:normal;font-size:13px;color:#fff;transition:all .5s}
-.steps-l li b{display:block;color:var(--ink)}
-.steps-l li span{color:var(--ink2);font-size:13px}
-.steps-l li.on{opacity:1}
-.steps-l li.on i{background:#1F8A57;border-color:#1F8A57}
-.steps-l li.on i:before{content:"✓"}
-.result{margin-top:14px;padding:12px 14px;border-radius:14px;background:#1A1612;color:var(--text);display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;opacity:0;transform:translateY(8px);transition:all .6s}
-.result.on{opacity:1;transform:none}
-.result span{border-radius:99px;padding:3px 10px;background:rgba(100,199,255,.15);color:var(--blue);font-size:12px}
-
-/* feature rows */
-.row{display:grid;grid-template-columns:1fr auto;gap:80px;align-items:center;margin-top:90px}
-.row.flip{grid-template-columns:auto 1fr}
-.row.flip .rt{order:2}
-.row .num{font:italic 400 18px var(--serif);color:var(--accent)}
-.row h3{font-size:clamp(30px,3.6vw,42px);margin:8px 0 16px}
-.row p{color:var(--text2);max-width:50ch}
-.row ul{list-style:none;margin-top:20px;display:grid;gap:10px;font-size:16px}
-.row li{display:flex;gap:12px}
-.row li:before{content:"";flex:0 0 8px;height:8px;border-radius:50%;background:var(--accent);margin-top:9px;box-shadow:0 0 12px var(--glow)}
-.mini{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:90px}
-.feat{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:28px;transition:transform .3s,border-color .3s}
-.feat:hover{transform:translateY(-6px);border-color:rgba(94,165,217,.5)}
-.feat .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:16px}
-.feat h3{font-size:24px;margin-bottom:10px}
-.feat p{color:var(--text2);font-size:15.5px}
-
-/* how */
-.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:18px;align-items:center;margin-top:50px}
-.node{background:var(--surface);border:1px solid var(--border);border-radius:22px;padding:24px}
-.node h3{font-size:23px;margin-bottom:10px}
-.node ul{list-style:none;color:var(--text2);font-size:15px}
-.node li{padding:5px 0;border-bottom:1px dashed var(--border)}
-.node li:last-child{border:0}
-.node.core{background:linear-gradient(150deg,var(--accent),#d08f2a);color:#1A1612;border:0;text-align:center;box-shadow:0 30px 60px -25px var(--glow)}
-.node.core p{font-size:15px;opacity:.8;margin-top:6px}
-.arrow{color:var(--accent);font-size:28px;animation:nudge 1.8s ease-in-out infinite}
-@keyframes nudge{50%{transform:translateX(6px)}}
-
-/* privacy */
-.privacy{background:linear-gradient(160deg,#171922,#0D0E12)}
-.privacy .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
-.points{list-style:none;display:grid;gap:14px}
-.points li{display:flex;gap:14px;align-items:center;font-size:17px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 18px}
-.points li:before{content:"";flex:0 0 10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 12px rgba(104,224,161,.6)}
-
-/* install */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:50px;counter-reset:s}
-.step{border-top:2px solid var(--accent);padding-top:22px}
-.step:before{counter-increment:s;content:counter(s);font:600 48px/1 var(--serif);color:var(--accent)}
-.step h3{font-size:23px;margin:10px 0 8px}
-.step p{color:var(--text2);font-size:15.5px}
-.tip{margin-top:36px;background:var(--surface);border-radius:16px;padding:18px 22px;color:var(--text2);font-size:15px;border:1px solid var(--border)}
-.tip b{color:var(--text)}
-
-/* faq */
-.faq{margin-top:40px;max-width:800px}
-details{border-bottom:1px solid var(--border);padding:20px 0}
-summary{cursor:pointer;font:600 21px var(--serif);list-style:none;display:flex;justify-content:space-between;gap:20px}
-summary::-webkit-details-marker{display:none}
-summary:after{content:"+";color:var(--accent);font-family:var(--sans);font-size:24px;line-height:1;transition:transform .25s}
-details[open] summary:after{transform:rotate(45deg)}
-details p{color:var(--text2);margin-top:12px;font-size:16px;max-width:64ch}
-.faq-cta{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
-
-footer{border-top:1px solid var(--border);padding:56px 0 40px;color:var(--muted);font-size:14px}
-footer .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px}
-footer h4{color:var(--text);font:700 14px var(--sans);margin-bottom:10px}
-footer ul{list-style:none}
-footer li{padding:3px 0}
-footer a{text-decoration:none}
-footer a:hover{color:var(--text)}
-.fine{grid-column:1/-1;border-top:1px solid var(--border);padding-top:22px;margin-top:10px;font-size:13px}
-
-@media (max-width:960px){
-  nav ul{display:none}
-  .lang{margin-left:auto}
-  .hero .wrap,.pt .wrap,.privacy .wrap{grid-template-columns:1fr}
-  .stage{margin-top:30px}
-  .chip.c1{left:0}.chip.c2{right:0}
-  .row,.row.flip{grid-template-columns:1fr;gap:40px;justify-items:center}
-  .row.flip .rt{order:0}
-  .flow{grid-template-columns:1fr}
-  .arrow{transform:rotate(90deg);justify-self:center;animation:none}
-  .mini,.steps{grid-template-columns:1fr}
-  footer .wrap{grid-template-columns:1fr}
-  section{padding:80px 0}
-}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "DM Sans",system-ui,sans-serif}
+a{color:var(--navy);text-decoration-thickness:1px;text-underline-offset:3px}a:hover{color:var(--gold)}
+.serif{font-family:"Libre Bodoni",Georgia,serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 32px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;padding:28px 0 18px;border-bottom:1px solid var(--ink)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 24px "Libre Bodoni",Georgia,serif}
+.brand img{border-radius:8px}
+nav{display:flex;flex-wrap:wrap;gap:22px;font-size:15px}
+nav button{font:inherit;background:none;border:0;padding:0;color:var(--navy);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.eyebrow{margin:0 0 18px;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0;font:400 clamp(46px,7.5vw,84px)/1.02 "Libre Bodoni",Georgia,serif;letter-spacing:-.01em;max-width:860px}
+.lead{margin:28px 0 0;max-width:600px;font-size:19px}
+.cta{margin:28px 0 0;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 24px}
+.btn{display:inline-block;background:var(--navy);color:var(--paper);text-decoration:none;padding:13px 22px;border-radius:4px;font-weight:600}
+.btn:hover{color:var(--paper);background:#2E4260}
+.note{font-size:14px;color:var(--muted)}
+.hero{padding:64px 0 24px}
+.shelf{margin:40px 0 0}
+.books{display:flex;align-items:flex-end;height:250px;padding:0 6px;overflow:hidden}
+.sp{flex:none;border-radius:3px 3px 1px 1px;box-shadow:inset 3px 0 0 rgba(255,255,255,.12),inset -4px 0 0 rgba(0,0,0,.18);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.sp span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:12px;font-weight:600;white-space:nowrap}
+.plank{height:12px;background:#4A3826;border-radius:2px}
+figcaption{margin-top:12px;font-size:14px;color:var(--muted)}
+figcaption i,.cap i{font-family:"Libre Bodoni",Georgia,serif;font-size:16px}
+.why{padding:96px 0 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
+.why .txt{font:23px/1.55 "Libre Bodoni",Georgia,serif}
+.why .txt p{margin:0 0 20px}
+.sig{font:16px "DM Sans",sans-serif;color:var(--muted)}
+.ch{padding:76px 0 0;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:64px;align-items:center}
+.ch.flip{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}
+.ch.flip .chtext{order:2}
+.ch .num{margin:0;font:22px "Libre Bodoni",Georgia,serif;color:var(--gold)}
+.ch h2,.sec h2{margin:6px 0 18px;font:400 38px/1.1 "Libre Bodoni",Georgia,serif}
+.ch p{max-width:520px;margin:0 0 14px}
+.ch figure{margin:0;justify-self:center;text-align:center}
+.ch img{display:block;width:250px;height:auto;border-radius:20px;box-shadow:0 18px 40px rgba(31,27,22,.18)}
+.ch figcaption i,.ch figcaption{font-family:"Libre Bodoni",Georgia,serif;font-style:italic}
+.sec{padding:80px 0 0}
+.inst{margin:0;max-width:640px;font:23px/1.5 "Libre Bodoni",Georgia,serif}
+#brevemente{margin:20px 0 0;max-width:640px;padding:14px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);color:var(--ink2)}
+#brevemente:target{color:var(--ink);border-color:var(--gold)}
+.qa{columns:2;column-gap:64px}
+.q{break-inside:avoid;margin:0 0 26px}.q p{margin:4px 0 0;color:var(--ink2)}.q .qq{margin:0;font-weight:600;color:var(--ink)}
+.colo{margin-top:72px;padding:56px 0 64px;border-top:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
+.colo .t{margin:0;font:22px "Libre Bodoni",Georgia,serif}
+.colo div{font-size:15px;color:var(--ink2)}.colo div p{margin:0 0 14px}
+@media (max-width:760px){.wrap{padding:0 20px}.why,.ch,.ch.flip,.colo{grid-template-columns:minmax(0,1fr);gap:28px}.ch.flip .chtext{order:0}.qa{columns:1}.why .txt{font-size:20px}.books{height:200px}.ch img{width:220px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#">
-      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9" fill="none" stroke="#7FA0B8" stroke-width="3"/><path d="M20 20l8 8" stroke="#7FA0B8" stroke-width="3.4" stroke-linecap="round"/><path d="M9 10h8M9 13.5h8M9 17h5" stroke="#F7F1E7" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <span>Ko<b>Scope</b></span>
-    </a>
-    <ul>
-      <li><a href="#dentro" data-i="nav0">Por dentro</a></li>
-      <li><a href="#portugues" data-i="nav1">Livros portugueses</a></li>
-      <li><a href="#funcionalidades" data-i="nav2">Funcionalidades</a></li>
-      <li><a href="#instalar" data-i="nav3">Instalar</a></li>
-      <li><a href="#perguntas" data-i="nav4">Perguntas</a></li>
-    </ul>
-    <button class="lang" id="lang" type="button" title="English">EN</button>
-    <a class="btn btn-accent btn-sm" href="https://github.com/Koscope-app/KoScope/releases/latest/download/KoScope.apk" data-i="dl">Descarregar</a>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="blob a"></div><div class="blob b"></div><div class="blob c"></div>
-  <div class="wrap">
-    <div>
-      <p class="eyebrow reveal" data-i="h_eye">App Android · Para quem lê no KOReader</p>
-      <h1 class="reveal d1" data-i="h_t" data-html>A tua biblioteca, <em>vista de perto.</em></h1>
-      <p class="lead reveal d2" data-i="h_l">O KoScope junta os teus livros e as estatísticas do KOReader num só sítio. Completa capas, sinopses e géneros, mostra-te como lês e transforma tudo em cartões para partilhar.</p>
-      <div class="pt-badge reveal d2"><i></i><span data-i="h_pt">Pensada para edições portuguesas. Funciona com livros em qualquer língua.</span></div>
-      <div class="cta reveal d3">
-        <a class="btn btn-accent" href="https://github.com/Koscope-app/KoScope/releases/latest/download/KoScope.apk">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M6 10l6 6 6-6M4 21h16"/></svg>
-          <span data-i="dl_apk">Descarregar APK</span>
-        </a>
-        <a class="btn btn-ghost" href="https://github.com/Koscope-app/KoScope/releases" data-i="code">Ver versões</a>
-      </div>
-      <span class="soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><b>Google Play</b> <span data-i="gp_soon">brevemente</span></span>
-      <p class="note reveal d3" data-i="h_note">Sem conta, sem servidor: os teus dados ficam no telemóvel.</p>
-    </div>
-    <div class="stage">
-      <div class="chip c1">📖 <b>288</b> <span data-i="ch1">páginas · Concluído</span></div>
-      <div class="chip c2">✦ <b>490</b> <span data-i="ch2">pontos</span></div>
-      <div class="chip c3">🇵🇹 <span data-i="ch3">Biblioteca Nacional</span> <b>✓</b></div>
-      <div class="phone stack" id="heroPhone">
-        <div class="scr on" data-screen="resumo"></div>
-        <div class="scr" data-screen="estatisticas"></div>
-        <div class="scr" data-screen="ficha"></div>
-        <div class="scr" data-screen="conquistas"></div>
-      </div>
-      <div class="dots" id="heroDots">
-        <button class="on" data-i="d1">Resumo</button><button data-i="d2">Estatísticas</button><button data-i="d3">Ficha</button><button data-i="d4">Conquistas</button>
-      </div>
-    </div>
-  </div>
+<div class="wrap">
+<header>
+<a class="brand" href="./"><img src="img/icone.svg" alt="" width="34" height="34">KoScope</a>
+<nav><a href="privacidade.html" data-i="nav_priv">Privacidade</a><a href="#perguntas" data-i="nav_faq">Perguntas</a><button type="button" id="lang" data-i="lang">English</button></nav>
 </header>
 
-<section id="dentro">
-  <div class="wrap">
-    <p class="eyebrow reveal" data-i="t_eye">Por dentro</p>
-    <h2 class="reveal d1" data-i="t_t">É assim que fica no teu telemóvel.</h2>
-    <p class="lead reveal d2" data-i="t_l">Sete ecrãs reais da app, com uma biblioteca de exemplo: vinte clássicos em edições portuguesas. Desliza para ver todos.</p>
-    <div class="tour-wrap">
-      <div class="tour" id="tour">
-        <figure><div class="phone"><div class="scr" data-screen="resumo"></div></div><figcaption><b data-i="t1">Resumo</b><span data-i="t1p">O teu ano de leitura num relance.</span></figcaption></figure>
-        <figure><div class="phone"><div class="scr" data-screen="biblioteca"></div></div><figcaption><b data-i="t2">Biblioteca</b><span data-i="t2p">Todos os livros, com capas e filtros.</span></figcaption></figure>
-        <figure><div class="phone"><div class="scr" data-screen="ficha"></div></div><figcaption><b data-i="t3">Ficha do livro</b><span data-i="t3p">Leitura, sinopse e como é o livro.</span></figcaption></figure>
-        <figure><div class="phone"><div class="scr" data-screen="estatisticas"></div></div><figcaption><b data-i="t4">Estatísticas</b><span data-i="t4p">Quando, o que e quem lês.</span></figcaption></figure>
-        <figure><div class="phone"><div class="scr" data-screen="conquistas"></div></div><figcaption><b data-i="t5">Conquistas</b><span data-i="t5p">Pontos, títulos e desafios do mês.</span></figcaption></figure>
-        <figure><div class="phone"><div class="scr" data-screen="partilhar"></div></div><figcaption><b data-i="t6">Mostra a tua estante</b><span data-i="t6p">Cartões prontos a partilhar.</span></figcaption></figure>
-        <figure><div class="phone"><div class="scr retro" data-screen="retrospetiva"></div></div><figcaption><b data-i="t7">Retrospetiva</b><span data-i="t7p">O teu ano, com o globo dos autores.</span></figcaption></figure>
-      </div>
-      <div class="arrows"><button type="button" id="tPrev" aria-label="Anterior">←</button><button type="button" id="tNext" aria-label="Seguinte">→</button></div>
-      <p class="small-note" data-i="t_note">Capturas da app. As capas estão desfocadas porque os direitos são das editoras.</p>
-    </div>
-  </div>
+<section class="hero">
+<p class="eyebrow" data-i="eyebrow">Uma app para Android · para quem lê no KOReader</p>
+<h1 data-i="h1">A tua biblioteca, <i>vista de perto.</i></h1>
+<p class="lead" data-i="lead">O KoScope junta os teus livros e as estatísticas do KOReader num só sítio. Vai buscar as capas, as sinopses e os géneros às edições portuguesas, mostra-te como lês e guarda tudo no teu telemóvel.</p>
+<p class="cta"><a class="btn" href="#brevemente" data-i="dl">Descarregar para Android</a><span class="note" data-i="dlnote">Grátis · brevemente no Android e no Google Play</span></p>
 </section>
 
-<section class="pt" id="portugues">
-  <div class="wrap">
-    <div>
-      <p class="eyebrow reveal" data-i="pt_eye">Livros portugueses</p>
-      <h2 class="reveal d1" data-i="pt_t">Feita para os livros que lês em português.</h2>
-      <p class="lead reveal d2" data-i="pt_l">A maior parte das apps de leitura não conhece as edições portuguesas. O KoScope começa por elas.</p>
-      <ul class="pts reveal d2">
-        <li data-i="pt1">Biblioteca Nacional e Bertrand primeiro, quando o ISBN é português</li>
-        <li data-i="pt2">Classificação da Biblioteca Nacional convertida em géneros</li>
-        <li data-i="pt3">Título original das traduções encontrado e guardado</li>
-        <li data-i="pt4">Tradutores separados dos autores</li>
-        <li data-i="pt5">Código de barras dos livros físicos lido com a câmara</li>
-      </ul>
-      <p class="others reveal d3" data-i="pt_o" data-html><b>E com os outros também.</b> Para livros em inglês e noutras línguas, o KoScope usa a Open Library, a Apple Books e a Wikidata.</p>
-    </div>
-    <div class="lookup reveal d2" id="lookup">
-      <div class="bk">
-        <img class="cvimg" src="img/capa-exemplo.webp" alt="" width="70" height="105">
-        <div><h4>Frankenstein</h4><p>Mary Shelley</p><span class="isbn">ISBN 978-989-773-442-7</span></div>
-      </div>
-      <ul class="steps-l">
-        <li><i></i><div><b data-i="lk1">Biblioteca Nacional</b><span data-i="lk1p">11x17, edição portuguesa</span></div></li>
-        <li><i></i><div><b>Bertrand</b><span data-i="lk2p">capa e sinopse</span></div></li>
-        <li><i></i><div><b>Wikidata</b><span data-i="lk3p">título original: Frankenstein; or, The Modern Prometheus</span></div></li>
-        <li><i></i><div><b data-i="lk4">Géneros</b><span data-i="lk4p">Terror e Ficção Científica, a partir da sinopse</span></div></li>
-      </ul>
-      <div class="result"><span>Terror</span><span>Ficção Científica</span><span>Clássicos</span><b style="margin-left:auto;font-weight:600" data-i="lk_ok">Ficha completa</b></div>
-    </div>
-  </div>
+<figure class="shelf">
+<div class="books" aria-hidden="true"><div class="sp" style="width:34px;height:200px;background:#7A2E2A;color:#fff;"><span>Crime e Castigo</span></div><div class="sp" style="width:30px;height:214px;background:#2F4A3A;color:#fff;"><span>Os Maias</span></div><div class="sp" style="width:26px;height:186px;background:#E8DCC2;color:#1F1B16;"><span>Frankenstein</span></div><div class="sp" style="width:36px;height:220px;background:#C9A24B;color:#1F1B16;"><span>Orgulho e Preconceito</span></div><div class="sp" style="width:28px;height:196px;background:#22324A;color:#fff;"><span>Dom Casmurro</span></div><div class="sp" style="width:22px;height:170px;background:#B75D3C;color:#fff;transform:rotate(3.2deg);transform-origin:bottom right;"><span>A Metamorfose</span></div><div class="sp" style="width:32px;height:208px;background:#5D3A55;color:#fff;"><span>Madame Bovary</span></div><div class="sp" style="width:40px;height:232px;background:#3C5A73;color:#fff;"><span>Moby Dick</span></div><div class="sp" style="width:26px;height:190px;background:#D9C3A5;color:#1F1B16;"><span>Jane Eyre</span></div><div class="sp" style="width:30px;height:204px;background:#1F1B16;color:#E8DCC2;"><span>Drácula</span></div><div class="sp" style="width:34px;height:224px;background:#6E7D4F;color:#fff;"><span>O Retrato de Dorian Gray</span></div><div class="sp" style="width:42px;height:236px;background:#A63D40;color:#fff;"><span>Ana Karénina</span></div><div class="sp" style="width:26px;height:184px;background:#0F4C5C;color:#E8DCC2;"><span>O Grande Gatsby</span></div><div class="sp" style="width:26px;height:198px;background:#E3B7A0;color:#1F1B16;transform:rotate(-2.8deg);transform-origin:bottom left;"><span>Mrs. Dalloway</span></div><div class="sp" style="width:22px;height:176px;background:#F2E9D8;color:#1F1B16;"><span>O Estrangeiro</span></div><div class="sp" style="width:34px;height:216px;background:#8A5F12;color:#fff;"><span>Ensaio sobre a Cegueira</span></div><div class="sp" style="width:38px;height:228px;background:#C4662B;color:#fff;"><span>Cem Anos de Solidão</span></div><div class="sp" style="width:22px;height:164px;background:#5B7DB1;color:#fff;transform:rotate(2.6deg);transform-origin:bottom right;"><span>O Principezinho</span></div><div class="sp" style="width:36px;height:222px;background:#3E2C23;color:#E8DCC2;"><span>Memorial do Convento</span></div><div class="sp" style="width:34px;height:206px;background:#7C8B9C;color:#fff;"><span>Middlemarch</span></div><div class="sp" style="width:24px;height:180px;background:#D8A7B1;color:#1F1B16;"><span>Emma</span></div><div class="sp" style="width:32px;height:212px;background:#4F6B3F;color:#fff;"><span>A Cidade e as Serras</span></div><div class="sp" style="width:28px;height:196px;background:#9C4A2F;color:#fff;"><span>O Primo Basílio</span></div><div class="sp" style="width:22px;height:172px;background:#E9C46A;color:#1F1B16;"><span>Lolita</span></div><div class="sp" style="width:46px;height:240px;background:#2B2A4C;color:#E8DCC2;"><span>Guerra e Paz</span></div><div class="sp" style="width:34px;height:226px;background:#7B1E1E;color:#E8DCC2;"><span>Os Lusíadas</span></div><div class="sp" style="width:32px;height:208px;background:#5C4B3A;color:#fff;transform:rotate(-3deg);transform-origin:bottom left;"><span>O Nome da Rosa</span></div><div class="sp" style="width:20px;height:160px;background:#1D3B53;color:#E8DCC2;"><span>Mensagem</span></div><div class="sp" style="width:26px;height:190px;background:#A7A08E;color:#1F1B16;"><span>O Processo</span></div><div class="sp" style="width:28px;height:200px;background:#6A2C3E;color:#fff;"><span>Beloved</span></div></div>
+<div class="plank"></div>
+<figcaption data-i="shelfcap"><i>A estante.</i> Os teus livros com as cores das capas, encostados uns aos outros, como na prateleira.</figcaption>
+</figure>
+
+<section class="why">
+<p class="eyebrow" data-i="whyk">Porque fiz o KoScope</p>
+<div class="txt">
+<p data-i="w1">Desde que comprei um ereader, reacendi o meu hábito de leitura.</p>
+<p data-i="w2">Leio no KOReader e queria ver as minhas leituras de outra forma mais aprofundada: quanto leio, quando leio, de onde são os autores que escolho.</p>
+<p data-i="w3">Usei várias apps, mas as apps que experimentei não conheciam as edições portuguesas, por isso capas e sinopses vinham de outras edições, quando vinham.</p>
+<p data-i="w4">No topo disso, quis conjugar leitura digital e física.</p>
+<p data-i="w5">Fiz o KoScope para os meus livros e agora partilho-o. Não tem conta nem publicidade, e os teus dados ficam contigo.</p>
+<p class="sig">— Ricardo</p>
+</div>
 </section>
 
-<section id="funcionalidades">
-  <div class="wrap">
-    <p class="eyebrow reveal" data-i="ft_eye">Funcionalidades</p>
-    <h2 class="reveal d1" data-i="ft_t">Simples à primeira. Fundo quando quiseres.</h2>
+<section id="c1" class="ch"><div class="chtext"><p class="num">I</p><h2 data-i="c1t">Feito para edições portuguesas</h2><p data-i="c1a">Com um ISBN português, procura primeiro na Biblioteca Nacional e na Bertrand, e guarda o título original das traduções. Para outras línguas usa a Open Library, a Apple Books e a Wikidata.</p><p data-i="c1b">Um livro em papel entra pelo código de barras, com a câmara, e os tradutores deixam de aparecer misturados com os autores.</p></div><figure><img src="img/ecras/resumo.webp" alt="Ecrã Resumo da app com os totais de leitura" width="250" height="556" loading="lazy"><figcaption data-i="c1f">Fig. 1 — O Resumo.</figcaption></figure></section>
+<section id="c2" class="ch flip"><div class="chtext"><p class="num">II</p><h2 data-i="c2t">Quando, o que e quem lês</h2><p data-i="c2a">Das estatísticas do KOReader: os dias e as horas em que lês, os géneros preferidos e o mapa dos países dos autores. Os livros em papel contam com um cronómetro.</p><p data-i="c2b">Vês também o teu melhor dia, a leitura de cada ano e quanto tempo demoras, em média, a acabar um livro.</p></div><figure><img src="img/ecras/estatisticas.webp" alt="Ecrã Estatísticas com o calendário de leitura" width="250" height="556" loading="lazy"><figcaption data-i="c2f">Fig. 2 — As Estatísticas.</figcaption></figure></section>
+<section id="c3" class="ch"><div class="chtext"><p class="num">III</p><h2 data-i="c3t">A ficha de cada livro</h2><p data-i="c3a">Depois de ler, dás estrelas e descreves o livro em oito eixos simples e até três atmosferas. O radar mostra o teu gosto e compara até cinco livros.</p><p data-i="c3b">Os eixos são ritmo, tom, impacto, densidade, foco, previsibilidade, realismo e humor. As atmosferas vão de reconfortante a inquietante.</p></div><figure><img src="img/ecras/ficha.webp" alt="Ficha de um livro com o radar Como é este livro" width="250" height="556" loading="lazy"><figcaption data-i="c3f">Fig. 3 — A ficha do livro.</figcaption></figure></section>
+<section id="c4" class="ch flip"><div class="chtext"><p class="num">IV</p><h2 data-i="c4t">Para partilhar</h2><p data-i="c4a">Cartões para as redes sociais com as tuas leituras, a coleção ou o cartão de leitor, e uma retrospetiva no fim do ano.</p><p data-i="c4b">Cada livro lido dá pontos conforme o tamanho. Os pontos desbloqueiam títulos para o teu perfil, molduras para o avatar e temas de cor.</p></div><figure><img src="img/ecras/partilhar.webp" alt="Ecrã Partilhar com um cartão de leituras" width="250" height="556" loading="lazy"><figcaption data-i="c4f">Fig. 4 — Um cartão para partilhar.</figcaption></figure></section>
 
-    <div class="row">
-      <div class="rt reveal">
-        <span class="num">i.</span>
-        <h3 data-i="r1_t">Dados que se completam sozinhos</h3>
-        <p data-i="r1_p">Capas, sinopses, géneros, autores e séries procurados em bibliotecas e livrarias. O que escolhes à mão nunca é apagado.</p>
-        <ul><li data-i="r1_a">Busca de dados para um livro ou para a biblioteca inteira</li><li data-i="r1_b">Séries tiradas do título quando não há outra fonte</li><li data-i="r1_c">Saúde da biblioteca mostra o que ainda falta</li></ul>
-      </div>
-      <div class="phone reveal d1"><div class="scr" data-screen="ficha"></div></div>
-    </div>
-
-    <div class="row flip">
-      <div class="rt reveal">
-        <span class="num">ii.</span>
-        <h3 data-i="r2_t">Quando, o que e quem lês</h3>
-        <p data-i="r2_p">Calendário de leitura, horários, géneros preferidos e o mapa dos países dos autores. Depois de ler, classificas o livro em oito eixos e o radar mostra o perfil das tuas leituras.</p>
-        <ul><li data-i="r2_a">Ritmo, Tom, Impacto, Densidade e mais quatro eixos</li><li data-i="r2_b">Catorze atmosferas, de Reconfortante a Inquietante</li><li data-i="r2_c">Compara até cinco livros no mesmo radar</li></ul>
-      </div>
-      <div class="phone reveal d1"><div class="scr" data-screen="estatisticas"></div></div>
-    </div>
-
-    <div class="row">
-      <div class="rt reveal">
-        <span class="num">iii.</span>
-        <h3 data-i="r3_t">Mostra a tua estante</h3>
-        <p data-i="r3_p">Cartões prontos para as redes sociais: resumo de leituras, coleção e cartão de leitor, em estilo vintage ou moderno, com fundo claro ou na cor da app.</p>
-        <ul><li data-i="r3_a">Formatos 9:16 e 1:1</li><li data-i="r3_b">Guarda na galeria ou partilha direto</li><li data-i="r3_c">Retrospetiva anual com o globo dos autores</li></ul>
-      </div>
-      <div class="phone reveal d1"><div class="scr" data-screen="partilhar"></div></div>
-    </div>
-
-    <div class="mini">
-      <article class="feat reveal"><div class="ic" style="background:rgba(94,165,217,.14)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7FA0B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.7 5.5 6 .9-4.4 4.2 1 6L12 16.8 6.7 19.6l1-6L3.3 9.4l6-.9z"/></svg></div><h3 data-i="m1_t">Pontos que contam leitura</h3><p data-i="m1_p">Cada livro lido vale pontos pelo tamanho. Sobes de título, ganhas desafios mensais e desbloqueias subtítulos e molduras.</p></article>
-      <article class="feat reveal d1"><div class="ic" style="background:rgba(104,224,161,.14)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#68E0A1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div><h3 data-i="m2_t">Saúde da biblioteca</h3><p data-i="m2_p">Vês de relance os livros sem capa, sem sinopse ou sem género, e corriges tudo com um só toque.</p></article>
-      <article class="feat reveal d2"><div class="ic" style="background:rgba(100,199,255,.14)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#64C7FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.7L20 8M20 12a8 8 0 0 1-13.7 5.7L4 16M20 4v4h-4M4 20v-4h4"/></svg></div><h3 data-i="m3_t">Sincroniza com o KOReader</h3><p data-i="m3_p">Aponta a pasta das estatísticas do KOReader e o KoScope lê as tuas sessões sozinho, sem cabos nem contas.</p></article>
-    </div>
-  </div>
+<section id="instalar" class="sec">
+<p class="inst" data-i="inst">Descarrega, abre o ficheiro no telemóvel e aponta o KoScope para o KOReader. Para atualizar, instala por cima: os livros ficam.</p>
+<p class="cta"><a class="btn" href="#brevemente" data-i="dl">Descarregar para Android</a></p>
+<p id="brevemente" data-i="soon"><b>Brevemente.</b> O KoScope vai ficar disponível aqui e no Google Play em breve.</p>
 </section>
 
-<section id="como">
-  <div class="wrap">
-    <p class="eyebrow reveal" data-i="c_eye">Como funciona</p>
-    <h2 class="reveal d1" data-i="c_t">Tu lês. O KoScope arruma e mostra.</h2>
-    <div class="flow reveal d2">
-      <div class="node">
-        <h3 data-i="f1_t">Os teus livros</h3>
-        <ul><li data-i="f1_a">Estatísticas do KOReader</li><li data-i="f1_b">Exportação do Goodreads</li><li data-i="f1_c">ISBN ou código de barras</li><li data-i="f1_d">Livros físicos, à mão</li></ul>
-      </div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node core"><h3>KoScope</h3><p data-i="f2_p">Completa capas, sinopses, géneros, autores e séries</p></div>
-      <div class="arrow" aria-hidden="true">→</div>
-      <div class="node">
-        <h3 data-i="f3_t">O que ganhas</h3>
-        <ul><li data-i="f3_a">Biblioteca arrumada</li><li data-i="f3_b">Estatísticas de leitura</li><li data-i="f3_c">Cartões para partilhar</li><li data-i="f3_d">Pontos, títulos e conquistas</li></ul>
-      </div>
-    </div>
-  </div>
+<section id="perguntas" class="sec">
+<h2 data-i="faqh">Perguntas</h2>
+<div class="qa"><div class="q"><p class="qq" data-i="q1">Preciso do KOReader?</p><p data-i="a1">Não. Podes importar do Goodreads ou juntar livros à mão e pelo código de barras. Com o KOReader ganhas as estatísticas de leitura.</p></div><div class="q"><p class="qq" data-i="q2">Funciona com livros noutras línguas?</p><p data-i="a2">Sim. As edições portuguesas têm fontes próprias; para as outras, a app usa catálogos internacionais.</p></div><div class="q"><p class="qq" data-i="q3">Há versão para iPhone?</p><p data-i="a3">Não. O KoScope é só para Android.</p></div><div class="q"><p class="qq" data-i="q4">Perco os livros se mudar de telemóvel?</p><p data-i="a4">Não, se fizeres uma cópia de segurança nas opções de dados e a abrires no telemóvel novo.</p></div><div class="q"><p class="qq" data-i="q5">Porque é que um livro não tem capa?</p><p data-i="a5">Nem todas as edições estão nos catálogos públicos. Podes escolher uma capa à mão na ficha do livro.</p></div><div class="q"><p class="qq" data-i="q6">Encontrei um erro.</p><p data-i="a6">Escreve para rmmr111devs@gmail.com ou abre um pedido no GitHub.</p></div></div>
 </section>
 
-<section class="privacy">
-  <div class="wrap">
-    <div class="reveal">
-      <p class="eyebrow" data-i="pv_eye">Privacidade</p>
-      <h2 data-i="pv_t">Os teus livros são só teus.</h2>
-      <p class="lead" data-i="pv_l">O KoScope corre todo no teu telemóvel. Não há servidor nosso pelo meio nem nada para criar.</p>
-    </div>
-    <ul class="points reveal d1">
-      <li data-i="pv_1">Sem conta e sem início de sessão</li>
-      <li data-i="pv_2">Sem anúncios nem rastreio</li>
-      <li data-i="pv_3">A internet só serve para procurar capas e dados dos livros</li>
-      <li data-i="pv_4">Cópias de segurança guardadas onde tu escolheres</li>
-    </ul>
-  </div>
+<section class="colo" id="colofao">
+<p class="t" data-i="colo">Colofão</p>
+<div>
+<p data-i="col1">O KoScope não tem conta, servidor, anúncios nem rastreio. Os teus livros e leituras ficam no telemóvel; a internet só serve para procurar dados dos livros em catálogos públicos. <a href="privacidade.html">Política de privacidade</a> · <a href="termos.html">Termos</a>.</p>
+<p data-i="col2">Composto em Libre Bodoni e DM Sans. Ilustrações da app: Storyset. Ícones: Game-icons.net e SVG Repo. Projeto independente, sem ligação ao KOReader, ao Goodreads, à Biblioteca Nacional nem às livrarias consultadas.</p>
+<p data-i="col3"><a href="https://github.com/Koscope-app/KoScope">GitHub</a> · <a href="mailto:rmmr111devs@gmail.com">rmmr111devs@gmail.com</a> · <a href="https://ko-fi.com/rmmr111">Apoiar no Ko-fi</a></p>
+</div>
 </section>
-
-<section id="instalar">
-  <div class="wrap">
-    <p class="eyebrow reveal" data-i="in_eye">Instalar</p>
-    <h2 class="reveal d1" data-i="in_t">Três passos e estás a ler.</h2>
-    <div class="steps">
-      <div class="step reveal"><h3 data-i="s1_t">Descarrega</h3><p data-i="s1_p">Carrega em Descarregar: o ficheiro .apk da versão mais recente começa a descarregar logo.</p></div>
-      <div class="step reveal d1"><h3 data-i="s2_t">Instala</h3><p data-i="s2_p">Abre o ficheiro no telemóvel. Se o Android pedir, autoriza a instalação a partir desta origem.</p></div>
-      <div class="step reveal d2"><h3 data-i="s3_t">Junta os livros</h3><p data-i="s3_p">Liga as estatísticas do KOReader, importa o Goodreads ou adiciona livros pelo ISBN.</p></div>
-    </div>
-    <p class="tip reveal" data-i="tip" data-html><b>Atualizações:</b> instala a versão nova por cima da antiga e os teus livros ficam. Também podes seguir o repositório no Obtainium para seres avisado.</p>
-  </div>
-</section>
-
-<section id="perguntas">
-  <div class="wrap">
-    <p class="eyebrow reveal" data-i="q_eye">Perguntas</p>
-    <h2 class="reveal d1" data-i="q_t">Dúvidas frequentes</h2>
-    <div class="faq reveal d2">
-      <details><summary data-i="q1">Preciso do KOReader para usar o KoScope?</summary><p data-i="a1">Não. Podes usar o KoScope só como biblioteca, com livros do Goodreads, pelo ISBN ou à mão. As estatísticas de leitura ficam mais completas com o KOReader.</p></details>
-      <details><summary data-i="q6">Funciona com livros em inglês ou noutras línguas?</summary><p data-i="a6">Sim. O KoScope dá prioridade às edições portuguesas, mas procura também livros noutras línguas na Open Library, na Apple Books e na Wikidata.</p></details>
-      <details><summary data-i="q7">O código da app é aberto?</summary><p data-i="a7">Não. A app é gratuita, mas o código não é público. No GitHub ficam as versões para descarregar e os pedidos de ajuda.</p></details>
-      <details><summary data-i="q2">Há versão para iPhone?</summary><p data-i="a2">Não. Por agora o KoScope é só para Android.</p></details>
-      <details><summary data-i="q3">Porque é que um livro não tem capa ou sinopse?</summary><p data-i="a3">Algumas edições não aparecem em nenhuma fonte pública. Nesses casos podes escolher a capa à mão, colar a sinopse no editor, ou usar a Busca de dados mais tarde.</p></details>
-      <details><summary data-i="q4">Perco os livros se mudar de telemóvel?</summary><p data-i="a4">Não, se fizeres uma cópia de segurança antes. Guarda o ficheiro e abre-o no telemóvel novo.</p></details>
-      <details><summary data-i="q5">Encontrei um erro. Como o reporto?</summary><p data-i="a5">Abre um pedido no GitHub. Se puderes, liga o Registo de programador nas Definições gerais, repete o que deu erro e junta o ficheiro ao pedido.</p></details>
-    </div>
-    <div class="faq-cta">
-      <a class="btn btn-ghost" href="https://github.com/Koscope-app/KoScope/issues/new" data-i="bug">Reportar um problema</a>
-      <a class="btn btn-ghost" href="https://github.com/Koscope-app/KoScope/issues" data-i="idea">Sugerir uma ideia</a>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap">
-    <div>
-      <a class="brand" href="#"><span>Ko<b>Scope</b></span></a>
-      <p style="margin-top:10px;max-width:36ch" data-i="ft_l">A tua biblioteca e as tuas leituras do KOReader, num só sítio.</p>
-      <p style="margin-top:18px"><a class="btn btn-accent btn-sm" href="https://github.com/Koscope-app/KoScope/releases/latest/download/KoScope.apk" data-i="dl_apk2">Descarregar APK</a></p>
-      <p style="margin:0"><span class="soon"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><b>Google Play</b> <span data-i="gp_soon2">brevemente</span></span></p>
-    </div>
-    <div>
-      <h4 data-i="fo_h1">Projeto</h4>
-      <ul>
-        <li><a href="https://github.com/Koscope-app/KoScope" data-i="fo_code">Página no GitHub</a></li>
-        <li><a href="https://github.com/Koscope-app/KoScope/releases" data-i="fo_rel">Versões</a></li>
-        <li><a href="https://github.com/Koscope-app/KoScope/issues" data-i="fo_iss">Problemas e ideias</a></li>
-        <li><a href="termos.html" data-i="fo_terms">Termos de utilização</a></li>
-        <li><a href="privacidade.html" data-i="fo_priv">Privacidade</a></li>
-      </ul>
-    </div>
-    <div>
-      <h4 data-i="fo_h2">Créditos</h4>
-      <ul>
-        <li data-i="fo_c1" data-html>Ilustrações: <a href="https://storyset.com" rel="noopener">Storyset</a></li>
-        <li data-i="fo_c2">Ícones: Game-icons.net (CC BY 3.0)</li>
-        <li data-i="fo_c3">Letras: Libre Bodoni e DM Sans (SIL OFL)</li>
-        <li data-i="fo_c4">Lista completa na app, em Créditos</li>
-      </ul>
-    </div>
-    <p class="fine" data-i="fine">O KoScope é um projeto independente. Não tem ligação ao KOReader, ao Goodreads, à Biblioteca Nacional nem às livrarias que consulta.</p>
-  </div>
-</footer>
-
+</div>
 <script>
-document.documentElement.classList.add("js");
-(() => {
-  const ALT = {"resumo": "Resumo", "biblioteca": "Biblioteca", "ficha": "Ficha do livro", "estatisticas": "Estatísticas", "conquistas": "Conquistas", "partilhar": "Partilhar", "retrospetiva": "Retrospetiva do ano"};
-  document.querySelectorAll('[data-screen]').forEach(scr => {
-    const n = scr.dataset.screen, img = new Image();
-    img.src = 'img/ecras/' + n + '.webp'; img.alt = ALT[n] || ''; img.decoding = 'async';
-    if (!scr.closest('.stack') || scr.classList.contains('on')) img.loading = 'eager'; else img.loading = 'lazy';
-    img.width = 720; img.height = 1600;
-    scr.appendChild(img);
-  });
-
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fmt = (n, sep) => sep ? n.toLocaleString('pt-PT').replace(/\./g, ' ') : String(n);
-  function play(scr) {
-    if (scr.classList.contains('live')) return;
-    scr.classList.add('live');
-    scr.querySelectorAll('.count').forEach(el => {
-      const to = +el.dataset.to, sep = el.hasAttribute('data-sep');
-      if (reduce) { el.textContent = fmt(to, sep); return; }
-      const t0 = performance.now(), dur = 1400;
-      const tick = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
-        el.textContent = fmt(Math.round(to * e), sep); if (p < 1) requestAnimationFrame(tick); };
-      requestAnimationFrame(tick);
-    });
-    scr.querySelectorAll('.bar i[data-w]').forEach(b => b.style.width = b.dataset.w + '%');
-  }
-  function reset(scr) {
-    scr.classList.remove('live');
-    scr.querySelectorAll('.count').forEach(el => el.textContent = '0');
-    scr.querySelectorAll('.bar i[data-w]').forEach(b => b.style.width = '0');
-  }
-
-  // Ecrãs e blocos animam quando aparecem
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    if (e.target.classList.contains('reveal')) e.target.classList.add('in');
-    e.target.querySelectorAll('.scr').forEach(s => { if (!s.closest('.stack') || s.classList.contains('on')) play(s); });
-    if (e.target.id === 'lookup') runLookup();
-  }), {threshold: .25});
-  document.querySelectorAll('.reveal, .tour figure, #heroPhone').forEach(el => io.observe(el));
-  setTimeout(() => document.querySelectorAll('.reveal').forEach(el => el.classList.add('in')), 3500);
-
-  // Telemóvel do topo: troca de ecrã sozinho
-  const stack = [...document.querySelectorAll('#heroPhone .scr')];
-  const dots = [...document.querySelectorAll('#heroDots button')];
-  let cur = 0, timer;
-  function show(i) {
-    stack[cur].classList.remove('on'); dots[cur].classList.remove('on'); reset(stack[cur]);
-    cur = i; stack[cur].classList.add('on'); dots[cur].classList.add('on');
-    setTimeout(() => play(stack[cur]), 120);
-  }
-  function auto() { clearInterval(timer); if (!reduce) timer = setInterval(() => show((cur + 1) % stack.length), 4200); }
-  dots.forEach((d, i) => d.addEventListener('click', () => { show(i); auto(); }));
-  auto();
-
-  // Fila de ecrãs: setas
-  const tour = document.getElementById('tour');
-  document.getElementById('tPrev').onclick = () => tour.scrollBy({left: -290, behavior: 'smooth'});
-  document.getElementById('tNext').onclick = () => tour.scrollBy({left: 290, behavior: 'smooth'});
-
-  // Procura de dados de um livro português, passo a passo
-  let looked = false;
-  function runLookup() {
-    if (looked) return; looked = true;
-    const items = [...document.querySelectorAll('#lookup .steps-l li')], res = document.querySelector('#lookup .result');
-    const cycle = () => {
-      items.forEach(li => li.classList.remove('on')); res.classList.remove('on');
-      items.forEach((li, i) => setTimeout(() => li.classList.add('on'), 500 + i * 750));
-      setTimeout(() => res.classList.add('on'), 500 + items.length * 750);
-    };
-    cycle(); if (!reduce) setInterval(cycle, 7500);
-  }
-})();
-
-/* Idioma: português por defeito; inglês só com o botão */
-const EN = {
-  nav0:"Inside",nav1:"Portuguese books",nav2:"Features",nav3:"Install",nav4:"FAQ",dl:"Download",
-  h_eye:"Android app · For KOReader readers",h_t:"Your library, <em>up close.</em>",
-  h_l:"KoScope brings your books and your KOReader statistics together. It fills in covers, synopses and genres, shows you how you read, and turns it all into cards you can share.",
-  h_pt:"Built for Portuguese editions. Works with books in any language.",
-  dl_apk:"Download APK",gp_soon:"coming soon",gp_soon2:"coming soon",code:"See releases",h_note:"No account, no server: your data stays on your phone.",
-  ch1:"pages · Finished",ch2:"points",ch3:"National Library",d1:"Overview",d2:"Stats",d3:"Book",d4:"Achievements",
-  t_eye:"Inside",t_t:"This is how it looks on your phone.",t_l:"Seven real screens from the app, with a sample library: twenty classics in Portuguese editions. Swipe to see them all.",
-  t1:"Overview",t1p:"Your reading year at a glance.",t2:"Library",t2p:"Every book, with covers and filters.",t3:"Book page",t3p:"Progress, synopsis and what the book is like.",
-  t4:"Stats",t4p:"When, what and who you read.",t5:"Achievements",t5p:"Points, titles and monthly challenges.",t6:"Show your shelf",t6p:"Cards ready to share.",t7:"Year in review",t7p:"Your year, with a globe of your authors.",
-  t_note:"App screenshots. Covers are blurred because their rights belong to the publishers.",
-  pt_eye:"Portuguese books",pt_t:"Built for the books you read in Portuguese.",pt_l:"Most reading apps don't know Portuguese editions. KoScope starts with them.",
-  pt1:"Portuguese National Library and Bertrand first, when the ISBN is Portuguese",pt2:"National Library classification turned into genres",pt3:"The original title of translations found and saved",pt4:"Translators kept apart from authors",pt5:"Barcodes of print books read with the camera",
-  pt_o:"<b>And the others too.</b> For books in English and other languages, KoScope uses Open Library, Apple Books and Wikidata.",
-  lk1:"National Library",lk1p:"11x17, Portuguese edition",lk2p:"cover and synopsis",lk3p:"original title: Frankenstein; or, The Modern Prometheus",lk4:"Genres",lk4p:"Horror and Science Fiction, from the synopsis",lk_ok:"Complete record",
-  ft_eye:"Features",ft_t:"Simple at first. Deep when you want it.",
-  r1_t:"Data that fills itself in",r1_p:"Covers, synopses, genres, authors and series looked up in libraries and bookshops. Anything you pick by hand is never overwritten.",
-  r1_a:"Data search for one book or the whole library",r1_b:"Series taken from the title when there's no other source",r1_c:"Library health shows what's still missing",
-  r2_t:"When, what and who you read",r2_p:"A reading calendar, reading times, favourite genres and a map of where your authors come from. After reading, rate the book on eight axes and the radar shows the profile of your reading.",
-  r2_a:"Pace, Tone, Impact, Density and four more axes",r2_b:"Fourteen atmospheres, from Comforting to Unsettling",r2_c:"Compare up to five books on one radar",
-  r3_t:"Show your shelf",r3_p:"Ready-made cards for social media: reading recap, collection and reader card, in vintage or modern style, on a light background or in the app colour.",
-  r3_a:"9:16 and 1:1 formats",r3_b:"Save to the gallery or share directly",r3_c:"Year in review with a globe of your authors",
-  m1_t:"Points that count reading",m1_p:"Every book you read earns points by length. Rise through titles, win monthly challenges and unlock subtitles and frames.",
-  m2_t:"Library health",m2_p:"See at a glance which books lack a cover, synopsis or genre, and fix them all in one tap.",
-  m3_t:"Syncs with KOReader",m3_p:"Point it at your KOReader statistics folder and KoScope reads your sessions on its own, no cables or accounts.",
-  c_eye:"How it works",c_t:"You read. KoScope sorts it out.",
-  f1_t:"Your books",f1_a:"KOReader statistics",f1_b:"Goodreads export",f1_c:"ISBN or barcode",f1_d:"Print books, by hand",f2_p:"Fills in covers, synopses, genres, authors and series",
-  f3_t:"What you get",f3_a:"A tidy library",f3_b:"Reading statistics",f3_c:"Cards to share",f3_d:"Points, titles and achievements",
-  pv_eye:"Privacy",pv_t:"Your books are yours alone.",pv_l:"KoScope runs entirely on your phone. There's no server of ours in between and nothing to sign up for.",
-  pv_1:"No account, no sign-in",pv_2:"No ads, no tracking",pv_3:"The internet is only used to look up covers and book data",pv_4:"Backups saved wherever you choose",
-  in_eye:"Install",in_t:"Three steps and you're reading.",
-  s1_t:"Download",s1_p:"Tap Download: the latest .apk file starts downloading right away.",
-  s2_t:"Install",s2_p:"Open the file on your phone. If Android asks, allow installs from this source.",
-  s3_t:"Add your books",s3_p:"Connect your KOReader statistics, import Goodreads or add books by ISBN.",
-  tip:"<b>Updates:</b> install the new version over the old one and your books stay. You can also follow the repository in Obtainium to be notified.",
-  q_eye:"FAQ",q_t:"Common questions",
-  q1:"Do I need KOReader to use KoScope?",a1:"No. You can use KoScope just as a library, with books from Goodreads, by ISBN or by hand. Reading statistics are richer with KOReader.",
-  q6:"Does it work with books in English or other languages?",a6:"Yes. KoScope gives priority to Portuguese editions, but it also looks up books in other languages on Open Library, Apple Books and Wikidata.",
-  q2:"Is there an iPhone version?",a2:"No. For now KoScope is Android only.",
-  q3:"Why doesn't a book have a cover or synopsis?",a3:"Some editions don't appear in any public source. You can pick the cover by hand, paste the synopsis in the editor, or run Data search again later.",
-  q4:"Will I lose my books if I change phones?",a4:"Not if you make a backup first. Save the file and open it on the new phone.",
-  q5:"I found a bug. How do I report it?",a5:"Open an issue on GitHub. If you can, turn on the Developer log in General settings, repeat what went wrong and attach the file.",
-  bug:"Report a problem",idea:"Suggest an idea",
-  ft_l:"Your library and your KOReader reading, in one place.",dl_apk2:"Download APK",
-  q7:"Is the app open source?",a7:"No. The app is free, but its code is not public. GitHub hosts the downloads and the help requests.",fo_h1:"Project",fo_code:"GitHub page",fo_rel:"Releases",fo_iss:"Issues and ideas",fo_terms:"Terms of use",fo_priv:"Privacy",
-  fo_h2:"Credits",fo_c1:'Illustrations: <a href="https://storyset.com" rel="noopener">Storyset</a>',fo_c2:"Icons: Game-icons.net (CC BY 3.0)",fo_c3:"Fonts: Libre Bodoni and DM Sans (SIL OFL)",fo_c4:"Full list in the app, under Credits",
-  fine:"KoScope is an independent project. It is not affiliated with KOReader, Goodreads, the Portuguese National Library or the bookshops it looks up."
-};
-const PT = {};
-document.querySelectorAll("[data-i]").forEach(el => { PT[el.dataset.i] = el.hasAttribute("data-html") ? el.innerHTML : el.textContent; });
-function setLang(l){
-  const d = l === "en" ? EN : PT;
-  document.querySelectorAll("[data-i]").forEach(el => { const v = d[el.dataset.i]; if (v == null) return;
-    if (el.hasAttribute("data-html")) el.innerHTML = v; else el.textContent = v; });
-  document.documentElement.lang = l === "en" ? "en" : "pt-PT";
-  const b = document.getElementById("lang"); b.textContent = l === "en" ? "PT" : "EN"; b.title = l === "en" ? "Português" : "English";
-  try { localStorage.setItem("koscope_lang", l); } catch(e) {}
+(function(){
+var EN={"nav_priv": "Privacy", "nav_faq": "Questions", "lang": "Português", "eyebrow": "An Android app · for KOReader readers", "h1": "Your library, <i>up close.</i>", "lead": "KoScope brings your books and your KOReader statistics together in one place. It finds covers, synopses and genres for Portuguese editions, shows you how you read and keeps everything on your phone.", "dl": "Download for Android", "dlnote": "Free · coming soon to Android and Google Play", "shelfcap": "<i>The shelf.</i> Your books in their cover colours, leaning on each other, like on a real shelf.", "whyk": "Why I made KoScope", "w1": "Since I bought an e-reader, I have rekindled my reading habit.", "w2": "I read on KOReader and wanted a deeper look at my reading: how much I read, when I read, where the authors I choose come from.", "w3": "I tried several apps, but none of them knew Portuguese editions, so covers and synopses came from other editions, if they came at all.", "w4": "On top of that, I wanted to bring digital and physical reading together.", "w5": "I made KoScope for my own books and now I am sharing it. It has no account and no ads, and your data stays with you.", "c1t": "Made for Portuguese editions", "c1a": "With a Portuguese ISBN it looks first at the National Library and Bertrand, and keeps the original title of translations. For other languages it uses Open Library, Apple Books and Wikidata.", "c1b": "A paper book comes in through its barcode, with the camera, and translators no longer get mixed up with authors.", "c1f": "Fig. 1 — The Summary.", "c2t": "When, what and who you read", "c2a": "From your KOReader statistics: the days and hours you read, your favourite genres and a map of your authors’ countries. Paper books count with a timer.", "c2b": "You also see your best day, your reading per year and how long, on average, you take to finish a book.", "c2f": "Fig. 2 — Statistics.", "c3t": "A page for every book", "c3a": "After reading, you give stars and describe the book on eight simple axes and up to three moods. The radar shows your taste and compares up to five books.", "c3b": "The axes are pace, tone, impact, density, focus, predictability, realism and humour. Moods range from comforting to unsettling.", "c3f": "Fig. 3 — The book page.", "c4t": "To share", "c4a": "Cards for social media with your reading, your collection or your reader card, and a wrap-up at the end of the year.", "c4b": "Every book you read earns points by length. Points unlock profile titles, avatar frames and colour themes.", "c4f": "Fig. 4 — A card to share.", "inst": "Download it, open the file on your phone and point KoScope at KOReader. To update, install over it: your books stay.", "soon": "<b>Coming soon.</b> KoScope will be available here and on Google Play shortly.", "faqh": "Questions", "q1": "Do I need KOReader?", "a1": "No. You can import from Goodreads or add books by hand and by barcode. With KOReader you also get reading statistics.", "q2": "Does it work with books in other languages?", "a2": "Yes. Portuguese editions have their own sources; for the rest, the app uses international catalogues.", "q3": "Is there an iPhone version?", "a3": "No. KoScope is Android only.", "q4": "Do I lose my books if I change phones?", "a4": "No, if you make a backup in the data options and open it on the new phone.", "q5": "Why does a book have no cover?", "a5": "Not every edition is in the public catalogues. You can pick a cover by hand on the book page.", "q6": "I found a bug.", "a6": "Write to rmmr111devs@gmail.com or open an issue on GitHub.", "colo": "Colophon", "col1": "KoScope has no account, server, ads or tracking. Your books and reading stay on your phone; the internet is only used to look up book data in public catalogues. <a href=\"privacidade.html#english\">Privacy policy</a> · <a href=\"termos.html#english\">Terms</a>.", "col2": "Set in Libre Bodoni and DM Sans. App illustrations: Storyset. Icons: Game-icons.net and SVG Repo. An independent project, not affiliated with KOReader, Goodreads, the National Library of Portugal or the bookshops it looks up.", "col3": "<a href=\"https://github.com/Koscope-app/KoScope\">GitHub</a> · <a href=\"mailto:rmmr111devs@gmail.com\">rmmr111devs@gmail.com</a> · <a href=\"https://ko-fi.com/rmmr111\">Support on Ko-fi</a>"};
+var PT={};
+var nodes=document.querySelectorAll('[data-i]');
+nodes.forEach(function(n){PT[n.getAttribute('data-i')]=n.innerHTML;});
+function set(l){
+  var d=l==='en'?EN:PT;
+  nodes.forEach(function(n){var k=n.getAttribute('data-i');if(d[k]!=null)n.innerHTML=d[k];});
+  document.documentElement.lang=l==='en'?'en':'pt-PT';
+  try{localStorage.setItem('koscope_lang',l);}catch(e){}
 }
-let lang = "pt";
-try { if (localStorage.getItem("koscope_lang") === "en") lang = "en"; } catch(e) {}
-if (lang === "en") setLang("en");
-document.getElementById("lang").addEventListener("click", () => { lang = lang === "en" ? "pt" : "en"; setLang(lang); });
+var cur='pt';
+try{cur=localStorage.getItem('koscope_lang')||(location.hash==='#en'?'en':'pt');}catch(e){}
+if(cur==='en')set('en');
+document.getElementById('lang').addEventListener('click',function(){cur=cur==='en'?'pt':'en';set(cur);});
+})();
 </script>
 </body>
 </html>
